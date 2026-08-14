@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>401k Resource Center — Free Calculators & Planning Guides</title>
+  <meta name="description" content="Free 401k calculators, employer match guides, and retirement planning resources. Calculate your 401k growth, employer match, RMD, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">401k<span>Resource</span>Center</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="employer-match.html">Employer Match</a></li>
+        <li><a href="planning-guide.html">Planning Guide</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Free · Updated for 2026 IRS Limits</p>
+        <h1>Your Complete<br><span class="accent">401k Resource</span><br>Center</h1>
+        <p class="hero-sub">Free calculators, guides, and tools to help you maximize your retirement savings. Built on IRS 2026 data, Fidelity benchmarks, and Vanguard research.</p>
+        <div class="hero-cta">
+          <a href="https://retire401kcalculator.com/" class="btn-primary" target="_blank" rel="noopener">Open 401k Calculator</a>
+          <a href="employer-match.html" class="btn-secondary">Employer Match Guide →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">$24,500</span>
+            <span class="stat-label">2026 contribution limit</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">$35,750</span>
+            <span class="stat-label">Ages 60–63 super catch-up</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">Age 73</span>
+            <span class="stat-label">RMD start age (SECURE 2.0)</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="calc-preview">
+          <p class="calc-label">Quick Estimate</p>
+          <div class="calc-row">
+            <label>Current Age</label>
+            <input type="number" id="age" value="35" min="22" max="70">
+          </div>
+          <div class="calc-row">
+            <label>Annual Salary</label>
+            <input type="number" id="salary" value="75000" min="1">
+          </div>
+          <div class="calc-row">
+            <label>Contribution %</label>
+            <input type="number" id="contrib" value="10" min="1" max="100">
+          </div>
+          <div class="calc-row">
+            <label>Employer Match %</label>
+            <input type="number" id="match" value="3" min="0" max="100">
+          </div>
+          <button class="calc-btn" onclick="calculate()">Calculate My 401k</button>
+          <div class="calc-result" id="result" style="display:none">
+            <p class="result-label">Projected Balance at Retirement</p>
+            <p class="result-num" id="resultNum">$0</p>
+            <p class="result-sub">For full breakdown with chart and year-by-year table →</p>
+            <a href="https://retire401kcalculator.com/" class="result-link" target="_blank" rel="noopener">Use the Full Calculator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS GRID -->
+  <section class="tools">
+    <div class="container">
+      <p class="section-eye">Free Tools</p>
+      <h2>401k Calculators for Every Situation</h2>
+      <p class="section-sub">Each calculator is built on 2026 IRS limits and real benchmark data from Fidelity and Vanguard.</p>
+      <div class="tools-grid">
+
+        <a href="https://retire401kcalculator.com/401k-employer-match-estimator/" class="tool-card featured" target="_blank" rel="noopener">
+          <div class="tool-badge">Most Popular</div>
+          <div class="tool-icon">🤝</div>
+          <h3>Employer Match Calculator</h3>
+          <p>See exactly how much free money your employer adds each year. Calculate simple, tiered, and safe-harbor match formulas. Find out if you're leaving money on the table.</p>
+          <span class="tool-link">Use the employer match calculator →</span>
+        </a>
+
+        <a href="https://retire401kcalculator.com/401k-growth-calculator/" class="tool-card" target="_blank" rel="noopener">
+          <div class="tool-icon">📈</div>
+          <h3>Growth Calculator</h3>
+          <p>Project your 401k balance at retirement with salary raises factored in. See how a 2–3% annual raise compounds your contributions over 30 years.</p>
+          <span class="tool-link">Calculate your growth →</span>
+        </a>
+
+        <a href="https://retire401kcalculator.com/401k-early-withdrawal-calculator/" class="tool-card" target="_blank" rel="noopener">
+          <div class="tool-icon">⚠️</div>
+          <h3>Early Withdrawal Calculator</h3>
+          <p>See your exact penalty and tax before withdrawing early. A $50,000 withdrawal before 59½ can cost $15,000+ in penalties and taxes.</p>
+          <span class="tool-link">Calculate withdrawal cost →</span>
+        </a>
+
+        <a href="https://retire401kcalculator.com/401k-vs-roth-401k/" class="tool-card" target="_blank" rel="noopener">
+          <div class="tool-icon">⚖️</div>
+          <h3>Roth vs Traditional Calculator</h3>
+          <p>Compare after-tax outcomes based on your current and expected retirement tax rate. Find out which option keeps more money in your pocket.</p>
+          <span class="tool-link">Compare Roth vs Traditional →</span>
+        </a>
+
+        <a href="https://retire401kcalculator.com/401k-rmd-calculator-age-73/" class="tool-card" target="_blank" rel="noopener">
+          <div class="tool-icon">📋</div>
+          <h3>RMD Calculator 2026</h3>
+          <p>Calculate your required minimum distribution starting at age 73 under SECURE 2.0 rules. See your exact withdrawal amount by account balance.</p>
+          <span class="tool-link">Calculate your RMD →</span>
+        </a>
+
+        <a href="https://retire401kcalculator.com/by-state/" class="tool-card" target="_blank" rel="noopener">
+          <div class="tool-icon">🗺️</div>
+          <h3>Calculator by State</h3>
+          <p>See how your state taxes 401k withdrawals. All 50 states plus DC — with exact tax rates, exemptions, and net withdrawal amounts.</p>
+          <span class="tool-link">Find your state →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2026 LIMITS -->
+  <section class="limits">
+    <div class="container">
+      <p class="section-eye">IRS Notice 2025-67</p>
+      <h2>2026 401k Contribution Limits</h2>
+      <div class="limits-grid">
+        <div class="limit-card">
+          <span class="limit-amount">$24,500</span>
+          <span class="limit-who">Under age 50</span>
+          <span class="limit-note">Standard employee deferral</span>
+        </div>
+        <div class="limit-card highlight">
+          <span class="limit-amount">$32,500</span>
+          <span class="limit-who">Age 50–59 &amp; 64+</span>
+          <span class="limit-note">Includes $8,000 catch-up</span>
+        </div>
+        <div class="limit-card highlight-gold">
+          <span class="limit-amount">$35,750</span>
+          <span class="limit-who">Age 60–63</span>
+          <span class="limit-note">Super catch-up contribution</span>
+        </div>
+        <div class="limit-card">
+          <span class="limit-amount">$72,000</span>
+          <span class="limit-who">Total combined limit</span>
+          <span class="limit-note">Employee + employer max</span>
+        </div>
+      </div>
+      <p class="limits-source">Source: IRS Notice 2025-67 · <a href="https://retire401kcalculator.com/401k-contribution-limits-2026/" target="_blank" rel="noopener">See full contribution limits history →</a></p>
+    </div>
+  </section>
+
+  <!-- HOW MUCH BY AGE -->
+  <section class="benchmarks">
+    <div class="container">
+      <p class="section-eye">Fidelity 2024 Benchmarks</p>
+      <h2>How Much Should You Have in Your 401k?</h2>
+      <p class="section-sub">These are guidelines based on Fidelity's retirement savings benchmarks — not hard rules, but useful targets to measure against.</p>
+      <div class="bench-table">
+        <div class="bench-row bench-header">
+          <span>Age</span>
+          <span>Savings Target</span>
+          <span>At $75k Salary</span>
+          <span>Calculator</span>
+        </div>
+        <div class="bench-row">
+          <span>30</span>
+          <span>1× salary</span>
+          <span>$75,000</span>
+          <a href="https://retire401kcalculator.com/401k-calculator-age-30/" target="_blank" rel="noopener">Calculate →</a>
+        </div>
+        <div class="bench-row">
+          <span>35</span>
+          <span>2× salary</span>
+          <span>$150,000</span>
+          <a href="https://retire401kcalculator.com/401k-calculator-age-35/" target="_blank" rel="noopener">Calculate →</a>
+        </div>
+        <div class="bench-row">
+          <span>40</span>
+          <span>3× salary</span>
+          <span>$225,000</span>
+          <a href="https://retire401kcalculator.com/401k-calculator-age-40/" target="_blank" rel="noopener">Calculate →</a>
+        </div>
+        <div class="bench-row">
+          <span>45</span>
+          <span>4× salary</span>
+          <span>$300,000</span>
+          <a href="https://retire401kcalculator.com/401k-calculator-age-45/" target="_blank" rel="noopener">Calculate →</a>
+        </div>
+        <div class="bench-row">
+          <span>50</span>
+          <span>6× salary</span>
+          <span>$450,000</span>
+          <a href="https://retire401kcalculator.com/401k-calculator-age-50/" target="_blank" rel="noopener">Calculate →</a>
+        </div>
+        <div class="bench-row">
+          <span>60</span>
+          <span>8× salary</span>
+          <span>$600,000</span>
+          <a href="https://retire401kcalculator.com/401k-calculator-age-60/" target="_blank" rel="noopener">Calculate →</a>
+        </div>
+        <div class="bench-row">
+          <span>67</span>
+          <span>10× salary</span>
+          <span>$750,000</span>
+          <a href="https://retire401kcalculator.com/401k-calculator-age-67/" target="_blank" rel="noopener">Calculate →</a>
+        </div>
+      </div>
+      <p class="bench-source">Source: Fidelity Investments 2024 Retirement Benchmarks · Vanguard How America Saves 2024</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <p class="section-eye">Common Questions</p>
+      <h2>401k Planning FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What is the 401k contribution limit for 2026? <span>+</span></button>
+          <div class="faq-a">
+            <p>The 2026 employee 401k contribution limit is $24,500 for workers under age 50. Workers aged 50–59 and 64+ can contribute up to $32,500 including an $8,000 catch-up contribution. Workers aged 60–63 qualify for the new SECURE 2.0 super catch-up, allowing up to $35,750 total. These limits are set by IRS Notice 2025-67.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How does employer 401k matching work? <span>+</span></button>
+          <div class="faq-a">
+            <p>Employer matching is free money added to your 401k based on your own contributions. The most common formula is "100% match on the first 3–6% of salary." For example, at $75,000 salary with a 100% match up to 3%, your employer adds $2,250 per year if you contribute at least 3% yourself. Use the <a href="https://retire401kcalculator.com/401k-employer-match-estimator/" target="_blank" rel="noopener">employer match calculator</a> to see your exact annual match.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Should I choose Roth or Traditional 401k? <span>+</span></button>
+          <div class="faq-a">
+            <p>The decision depends on whether your tax rate will be higher now or in retirement. Choose Traditional (pre-tax) if you are in a high bracket now and expect lower income in retirement. Choose Roth if you are in a lower bracket now and expect higher income later — your withdrawals will be tax-free. Use the <a href="https://retire401kcalculator.com/401k-vs-roth-401k/" target="_blank" rel="noopener">Roth vs Traditional calculator</a> to compare your specific numbers.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What happens if I withdraw from my 401k early? <span>+</span></button>
+          <div class="faq-a">
+            <p>Withdrawing before age 59½ triggers a 10% early withdrawal penalty plus ordinary income tax. On a $50,000 withdrawal, you could lose $15,000–$20,000 to penalties and taxes depending on your bracket. Some exceptions apply — Rule 72(t) distributions, separation from service at 55+, and hardship withdrawals. Calculate your exact cost with the <a href="https://retire401kcalculator.com/401k-early-withdrawal-calculator/" target="_blank" rel="noopener">early withdrawal calculator</a>.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">When do I have to start taking RMDs? <span>+</span></button>
+          <div class="faq-a">
+            <p>Under SECURE 2.0 rules, Required Minimum Distributions begin at age 73. Your RMD is calculated by dividing your December 31 account balance by your IRS life expectancy factor. At age 73, the factor is 26.5 — so a $500,000 balance requires an $18,868 RMD. Missing your RMD triggers a 25% penalty on the amount not taken.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">401k<span>Resource</span>Center</a>
+        <p>Free 401k calculators and retirement planning resources. Data sourced from IRS, Fidelity, and Vanguard.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="https://retire401kcalculator.com/" target="_blank" rel="noopener">retire401kcalculator.com</a></li>
+          <li><a href="https://retire401kcalculator.com/401k-employer-match-estimator/" target="_blank" rel="noopener">Employer Match Calculator</a></li>
+          <li><a href="https://retire401kcalculator.com/401k-growth-calculator/" target="_blank" rel="noopener">Growth Calculator</a></li>
+          <li><a href="https://retire401kcalculator.com/401k-rmd-calculator-age-73/" target="_blank" rel="noopener">RMD Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="employer-match.html">Employer Match Guide</a></li>
+          <li><a href="planning-guide.html">Planning Guide</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 401kResourceCenter · Educational resource only · Not financial advice · Data: IRS Notice 2025-67, Fidelity 2024, Vanguard 2024</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
